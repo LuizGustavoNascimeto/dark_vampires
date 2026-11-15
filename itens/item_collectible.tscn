@@ -1,19 +1,58 @@
 [gd_scene format=3 uid="uid://cfocp2b7p4t6x"]
 
 [ext_resource type="Script" uid="uid://b42x8dxbh6gvl" path="res://itens/item_collectible.gd" id="1_yqpi5"]
-[ext_resource type="Texture2D" uid="uid://df4qd5y61l03u" path="res://character/particles/poeira.png" id="2_es4sm"]
+[ext_resource type="Texture2D" uid="uid://d1vdr1xo7w2lu" path="res://itens/item-Sheet.png" id="2_es4sm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fn5dp"]
+atlas = ExtResource("2_es4sm")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xn8n"]
+atlas = ExtResource("2_es4sm")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yd15x"]
+atlas = ExtResource("2_es4sm")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xigv3"]
+atlas = ExtResource("2_es4sm")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlbfk"]
+atlas = ExtResource("2_es4sm")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n8o0n"]
+atlas = ExtResource("2_es4sm")
+region = Rect2(80, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_es4sm")
+"texture": SubResource("AtlasTexture_fn5dp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7xn8n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yd15x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xigv3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mlbfk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n8o0n")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [node name="ItemCollectible" type="Area2D" unique_id=1326188065]
@@ -24,5 +63,6 @@ script = ExtResource("1_yqpi5")
 shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=223303418]
-position = Vector2(0, -14)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+frame_progress = 0.60799026

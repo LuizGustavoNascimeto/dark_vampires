@@ -9,8 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://ci4dnedl83e7j" path="res://scenario/tilesets/morrinho-tileset.png" id="7_6emce"]
 [ext_resource type="PackedScene" uid="uid://cfocp2b7p4t6x" path="res://itens/item_collectible.tscn" id="8_lnbra"]
 [ext_resource type="Resource" uid="uid://wtr4minl17mg" path="res://itens/escudo-cloranthy/escudo-cloranthy.tres" id="9_6emce"]
-[ext_resource type="Resource" uid="uid://cn5semtp01tqt" path="res://itens/escudo-cloranthy/escudo-cloranthy-bosta.tres" id="9_lowby"]
+[ext_resource type="Resource" uid="uid://cn5semtp01tqt" path="res://itens/couraca-berserk/couraca-berserk.tres" id="9_lowby"]
 [ext_resource type="PackedScene" uid="uid://by8my4wxgpnoj" path="res://scenario/mist/mist.tscn" id="11_58smv"]
+[ext_resource type="PackedScene" uid="uid://ddmialixuydds" path="res://NPCs/dummy/dummy.tscn" id="12_a25ih"]
+[ext_resource type="PackedScene" uid="uid://c166100uit4mm" path="res://NPCs/skeleton/skeleton.tscn" id="13_38et7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lowby"]
 texture = ExtResource("3_y646j")
@@ -172,6 +174,8 @@ sources/0 = SubResource("TileSetAtlasSource_lnbra")
 y_sort_enabled = true
 metadata/_edit_horizontal_guides_ = [121.0]
 
+[node name="Mist" parent="." unique_id=1547081577 instance=ExtResource("11_58smv")]
+
 [node name="TacapeEspinhos" parent="." unique_id=1353873685 instance=ExtResource("2_1c2mv")]
 position = Vector2(68, 131)
 
@@ -214,7 +218,7 @@ position = Vector2(35, -42)
 item = ExtResource("9_6emce")
 
 [node name="ItemCollectible2" parent="." unique_id=1895035362 instance=ExtResource("8_lnbra")]
-position = Vector2(35, -42)
+position = Vector2(70, -41)
 item = ExtResource("9_lowby")
 
 [node name="CharacterBody2D" parent="." unique_id=1483664131 instance=ExtResource("1_gojnm")]
@@ -228,4 +232,8 @@ process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
 
-[node name="Mist" parent="." unique_id=1547081577 instance=ExtResource("11_58smv")]
+[node name="Dummy" parent="." unique_id=2075643491 instance=ExtResource("12_a25ih")]
+position = Vector2(44, 17)
+
+[node name="Skeleto" parent="." unique_id=2016034028 instance=ExtResource("13_38et7")]
+position = Vector2(-112, -131)

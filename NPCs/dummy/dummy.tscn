@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://ddmialixuydds"]
+
+[ext_resource type="Texture2D" uid="uid://bt285kfoiov0t" path="res://NPCs/dummy/dummy-Sheet.png" id="1_3lry4"]
+[ext_resource type="Script" uid="uid://caf3rww8rqsdd" path="res://NPCs/dummy/dummy.gd" id="1_10heq"]
+[ext_resource type="PackedScene" uid="uid://b7o72vx7gyfx6" path="res://NPCs/dummy/damagePopup.tscn" id="2_10heq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0nl7"]
+atlas = ExtResource("1_3lry4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4qw8"]
+atlas = ExtResource("1_3lry4")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ml21v"]
+atlas = ExtResource("1_3lry4")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsys7"]
+atlas = ExtResource("1_3lry4")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lb401"]
+atlas = ExtResource("1_3lry4")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10heq"]
+atlas = ExtResource("1_3lry4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_g0nl7")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_t4qw8")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_ml21v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fsys7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lb401")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_10heq")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g0nl7"]
+size = Vector2(8, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(8, 19)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(16, 2)
+
+[node name="Dummy" type="StaticBody2D" unique_id=2075643491]
+script = ExtResource("1_10heq")
+popup_scene = ExtResource("2_10heq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=579760682]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"hit"
+frame = 3
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=876494333]
+position = Vector2(0, 12.5)
+shape = SubResource("RectangleShape2D_g0nl7")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=258402147]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=939133994]
+position = Vector2(0, 6.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Hurtbox" unique_id=11866038]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=869048495]
+
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]

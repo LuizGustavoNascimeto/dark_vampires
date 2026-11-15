@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cn5semtp01tqt"]
+
+[ext_resource type="Texture2D" uid="uid://dggsvpuuio1si" path="res://itens/couraca-berserk/couraça-berserk.png" id="1_vj303"]
+[ext_resource type="Script" uid="uid://brf1crrnybrmj" path="res://itens/item_data.gd" id="2_3l85k"]
+
+[resource]
+script = ExtResource("2_3l85k")
+name = "Berserk Plate"
+type = 0
+name_code = "berserk-plate"
+description = "This pauldron appears to be made of a sand-colored metal, its surface riddled with deep cracks.
+
+At times, whispers can be heard coming from within it, pleading for blood in a seemingly endless chorus. As its wearer draws closer to death, the whispers give way to frenzied screams, consumed by a rage that grows increasingly difficult to contain.
+
+\"No, that's not it. It's more like... I don't care about the pain anymore. There's something more important than that, an urge growing. It feels as though something violent is boiling within... Let it out. See, just let it out. Let go of everything. This is my... Let it out. Let go of everything. Let it out.\""
+numeric_buff = 0.1
+icon = ExtResource("1_vj303")
+metadata/_custom_type_script = "uid://brf1crrnybrmj"

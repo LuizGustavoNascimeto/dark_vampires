@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b7o72vx7gyfx6"]
+
+[ext_resource type="Script" uid="uid://7v6bgd1p5euh" path="res://NPCs/dummy/damage_popup.gd" id="1_w2inr"]
+
+[node name="DamagePopup" type="Node2D" unique_id=705885689]
+z_index = 2
+script = ExtResource("1_w2inr")
+
+[node name="Label" type="Label" parent="." unique_id=212177976]
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 12
