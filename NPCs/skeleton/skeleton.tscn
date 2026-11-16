@@ -297,11 +297,11 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y4y74"]
 size = Vector2(7.5, 6)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(11, 23)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_js8tb"]
 size = Vector2(17, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
-size = Vector2(14, 26)
 
 [node name="Skeleton" type="CharacterBody2D" unique_id=2016034028]
 collision_layer = 8
@@ -310,6 +310,8 @@ script = ExtResource("1_l6pw3")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=183573704]
 sprite_frames = SubResource("SpriteFrames_b7ax5")
 animation = &"attack_up"
+frame = 1
+frame_progress = 0.4793455
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=258353154]
 position = Vector2(1, 8)
@@ -320,17 +322,17 @@ collision_layer = 32
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1903847562]
-position = Vector2(0, 4)
+position = Vector2(0.5, 2.5)
 shape = SubResource("RectangleShape2D_hurt")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1126231243 groups=["enemy"]]
 collision_layer = 2
-collision_mask = 0
+collision_mask = 4
 monitoring = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=661354518]
-position = Vector2(11, 0)
+position = Vector2(12, -1)
 shape = SubResource("RectangleShape2D_js8tb")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1682115641 node_paths=PackedStringArray("initial_state")]

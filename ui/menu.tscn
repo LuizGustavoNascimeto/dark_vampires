@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://cv0qssfjaik3l"]
+
+[ext_resource type="Texture2D" uid="uid://103ilgbn5oko" path="res://ui/Menu.png" id="1_bwjgb"]
+[ext_resource type="Script" uid="uid://cdhfk5h85i3he" path="res://ui/menu.gd" id="2_menu"]
+
+[node name="Menu" type="Control" unique_id=1026669048]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_menu")
+
+[node name="Backgroud" type="TextureRect" parent="." unique_id=2044079443]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_bwjgb")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Container" type="VBoxContainer" parent="." unique_id=1472142594]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -327.0
+offset_top = -194.0
+offset_right = 327.0
+offset_bottom = 194.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 80
+
+[node name="Label" type="Label" parent="Container" unique_id=237400367]
+layout_mode = 2
+theme_override_font_sizes/font_size = 144
+text = "DreamVeil"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Container" unique_id=1155659692]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Container/HBoxContainer" unique_id=902048715]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Play" type="Button" parent="Container/HBoxContainer/VBoxContainer" unique_id=334762393]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 64
+text = "Jogar"
+flat = true
+
+[node name="Quit" type="Button" parent="Container/HBoxContainer/VBoxContainer" unique_id=1365086698]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 64
+text = "Sair"
+flat = true
+
+[node name="Loading" type="Label" parent="." unique_id=1365086699]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 313.0
+offset_top = 649.0
+offset_right = 967.0
+offset_bottom = 703.0
+theme_override_font_sizes/font_size = 48
+text = "Carregando..."
+horizontal_alignment = 1
+vertical_alignment = 1

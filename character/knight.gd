@@ -72,6 +72,7 @@ var _curr_order: String = ""
 
 # ───────────── Ciclo de vida ─────────────
 func _ready() -> void:
+	motion_mode = MOTION_MODE_FLOATING
 	health = max_health
 	health_bar.init_health(health)
 	stamina = max_stamina

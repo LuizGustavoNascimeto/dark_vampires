@@ -6,7 +6,7 @@ const DAMAGE_POPUP := preload("res://NPCs/dummy/damagePopup.tscn")
 @export var detect_range := 150.0
 @export var attack_range := 16.0
 @export var attack_cooldown := 1.2
-@export var attack_damage := 10
+@export var attack_damage := 100
 @export var recover_time := 0.2
 @export var max_health := 40
 @export var respawn_time := 1.0
@@ -25,8 +25,12 @@ var _spawn_position: Vector2
 var _cooldown_left := 0.0
 var _move_lock_left := 0.0
 var _dead := false
+var _collision_layer: int
+var _collision_mask: int
 
 func _ready() -> void:
+	_collision_layer = collision_layer
+	_collision_mask = collision_mask
 	health = max_health
 	_spawn_position = global_position
 	target = get_tree().get_first_node_in_group("player")
@@ -47,31 +51,41 @@ func _die() -> void:
 	machine.change_to("Idle")
 	machine.set_physics_process(false)
 	visible = false
-	body_shape.set_deferred("disabled", true)
-	hurtbox.set_deferred("monitorable", false)
-	hitbox.set_deferred("monitorable", false)
+	_set_physics_active.call_deferred(false)
 
 	await get_tree().create_timer(respawn_time).timeout
 	if not is_inside_tree():
 		return
-	_respawn()
+	await _respawn()
 
 func _respawn() -> void:
+	_set_physics_active(false)
 	global_position = _spawn_position
-	health = max_health
 	velocity = Vector2.ZERO
+	force_update_transform()
+	PhysicsServer2D.body_set_state(get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM, global_transform)
+	await get_tree().physics_frame
+	if not is_inside_tree():
+		return
+
+	health = max_health
 	_cooldown_left = 0.0
 	_move_lock_left = 0.0
 	facing_up = false
 	sprite.flip_h = false
 	sprite.modulate = Color.WHITE
-	body_shape.disabled = false
-	hurtbox.monitorable = true
+	_set_physics_active(true)
 	hitbox.monitorable = false
 	visible = true
 	_dead = false
 	machine.set_physics_process(true)
 	machine.change_to("Idle")
+
+func _set_physics_active(active: bool) -> void:
+	collision_layer = _collision_layer if active else 0
+	collision_mask = _collision_mask if active else 0
+	body_shape.disabled = not active
+	hurtbox.monitorable = active
 
 func _show_damage(amount: int) -> void:
 	var popup := DAMAGE_POPUP.instantiate()

@@ -2367,7 +2367,7 @@ shape = SubResource("CircleShape2D_a25ih")
 debug_color = Color(0.8678112, 0.30014652, 0.48994905, 0.41960785)
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=128656420]
-collision_layer = 0
+collision_layer = 4
 collision_mask = 2
 script = ExtResource("3_k7jq0")
 

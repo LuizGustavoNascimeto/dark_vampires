@@ -219,19 +219,16 @@ polygon = PackedVector2Array(32, -176, -18, -224, -18, -258, 33, -212, 64, -212,
 one_way_collision_margin = 1.7
 
 [node name="ItemCollectible" parent="." unique_id=1326188065 instance=ExtResource("8_lnbra")]
-position = Vector2(35, -42)
+position = Vector2(0, -114)
 item = ExtResource("9_6emce")
 
 [node name="ItemCollectible2" parent="." unique_id=1895035362 instance=ExtResource("8_lnbra")]
-position = Vector2(70, -41)
+position = Vector2(217, -107)
 item = ExtResource("9_lowby")
 
 [node name="CharacterBody2D" parent="." unique_id=1483664131 instance=ExtResource("1_gojnm")]
 y_sort_enabled = true
 scale = Vector2(1, 1)
-
-[node name="Inventory" parent="CharacterBody2D/CanvasLayer" parent_id_path=PackedInt32Array(1483664131, 1527292706) index="2" unique_id=629074157]
-visible = false
 
 [node name="InteractionBox" parent="CharacterBody2D/CanvasLayer" parent_id_path=PackedInt32Array(1483664131, 1527292706) index="3" unique_id=390777913]
 visible = true
