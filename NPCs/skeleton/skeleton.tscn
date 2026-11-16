@@ -300,6 +300,9 @@ size = Vector2(7.5, 6)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_js8tb"]
 size = Vector2(17, 16)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(14, 26)
+
 [node name="Skeleton" type="CharacterBody2D" unique_id=2016034028]
 collision_layer = 8
 script = ExtResource("1_l6pw3")
@@ -312,10 +315,19 @@ animation = &"attack_up"
 position = Vector2(1, 8)
 shape = SubResource("RectangleShape2D_y4y74")
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=1126231243]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1903847561]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1903847562]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1126231243 groups=["enemy"]]
 collision_layer = 2
 collision_mask = 0
 monitoring = false
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=661354518]
 position = Vector2(11, 0)
