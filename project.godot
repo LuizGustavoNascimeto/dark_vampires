@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Dreamveil"
-run/main_scene="uid://cv0qssfjaik3l"
+run/main_scene="uid://dsys0druhccr0"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
