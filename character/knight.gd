@@ -256,8 +256,9 @@ func update_hurtbox_collision() -> void:
 
 
 # ───────────── Vida ─────────────
-func reduce_health(dmg: int) -> void:
-	start_invencibility()
+func reduce_health(dmg: int, invincible := true) -> void:
+	if invincible:
+		start_invencibility()
 	health -= dmg
 	blood_particles_2d.emitting = true
 	if health <= 0:

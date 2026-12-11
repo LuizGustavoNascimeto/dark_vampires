@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cfocp2b7p4t6x" path="res://itens/item_collectible.tscn" id="7_66w8i"]
 [ext_resource type="Resource" uid="uid://cn5semtp01tqt" path="res://itens/couraca-berserk/couraca-berserk.tres" id="8_80qnk"]
 [ext_resource type="PackedScene" uid="uid://c166100uit4mm" path="res://NPCs/skeleton/skeleton.tscn" id="9_cicwn"]
+[ext_resource type="Script" path="res://scenario/acid_lake.gd" id="10_acid"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_38et7"]
 load_path = "res://.godot/imported/dirt-tileset.png-bcbb0fb687c46a5bfdf08babe315ecbc.ctex"
@@ -234,6 +235,7 @@ tile_set = SubResource("TileSet_45t7y")
 
 [node name="Acid" type="TileMapLayer" parent="." unique_id=672737672]
 z_index = -1
+script = ExtResource("10_acid")
 material = SubResource("ShaderMaterial_2vyst")
 position = Vector2(-1568, 1024)
 tile_set = SubResource("TileSet_at3ad")

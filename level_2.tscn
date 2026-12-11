@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://lxomsyflcksh" path="res://scenario/tilesets/Bricks.png" id="5_ehv2h"]
 [ext_resource type="Script" uid="uid://d2dpvi8yq1uaf" path="res://scenario/secret_wall.gd" id="6_secret"]
 [ext_resource type="PackedScene" uid="uid://c166100uit4mm" path="res://NPCs/skeleton/skeleton.tscn" id="7_7j8ne"]
+[ext_resource type="Script" path="res://scenario/acid_lake.gd" id="8_acid"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ehv2h"]
 
@@ -276,6 +277,7 @@ size = Vector2(35, 121)
 
 [node name="Acid" type="TileMapLayer" parent="." unique_id=1776350775]
 z_index = -1
+script = ExtResource("8_acid")
 material = SubResource("ShaderMaterial_eoq84")
 position = Vector2(-1568, 1024)
 tile_map_data = PackedByteArray("AAB1ALb/AQAAAAAAAAB1ALf/AQAAAAAAAAB1ALj/AQAAAAAAAAB1ALn/AQAAAAAAAAB1ALr/AQAAAAAAAAB1ALv/AQAAAAAAAAB1ALz/AQAAAAAAAAB2ALv/AQAAAAAAAAB2ALr/AQAAAAAAAAB3ALn/AQAAAAAAAAB3ALj/AQAAAAAAAAB3ALf/AQAAAAAAAAB3ALb/AQAAAAAAAAB2ALb/AQAAAAAAAAB2ALf/AQAAAAAAAAB2ALj/AQAAAAAAAAB2ALn/AQAAAAAAAAB2ALz/AQAAAAAAAAB3ALv/AQAAAAAAAAB3ALr/AQAAAAAAAACBALb/AQAAAAAAAACBALf/AQAAAAAAAACBALj/AQAAAAAAAACBALn/AQAAAAAAAACBALr/AQAAAAAAAACCALr/AQAAAAAAAACCALn/AQAAAAAAAACCALj/AQAAAAAAAACCALf/AQAAAAAAAACCALb/AQAAAAAAAACBALv/AQAAAAAAAACCALv/AQAAAAAAAAA=")
