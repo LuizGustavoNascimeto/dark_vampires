@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://lxomsyflcksh" path="res://scenario/tilesets/Bricks.png" id="7_00ld1"]
 [ext_resource type="Texture2D" uid="uid://dhd8nsphcpqn8" path="res://scenario/Cadeira.png" id="7_27bay"]
 [ext_resource type="PackedScene" uid="uid://cfocp2b7p4t6x" path="res://itens/item_collectible.tscn" id="8_3qmij"]
-[ext_resource type="Resource" uid="uid://wtr4minl17mg" path="res://itens/escudo-cloranthy/escudo-cloranthy.tres" id="9_kb5eu"]
 [ext_resource type="Resource" uid="uid://cn5semtp01tqt" path="res://itens/couraca-berserk/couraca-berserk.tres" id="10_lfy8a"]
 [ext_resource type="PackedScene" uid="uid://ddmialixuydds" path="res://NPCs/dummy/dummy.tscn" id="12_3o2xh"]
 [ext_resource type="PackedScene" uid="uid://c166100uit4mm" path="res://NPCs/skeleton/skeleton.tscn" id="13_duihb"]
@@ -248,7 +247,7 @@ tile_map_data = PackedByteArray("AAACAPH/AAAAAAAAAAACAPL/AAAAAAEAAAACAPP/AAAAAAI
 tile_set = SubResource("TileSet_td8cy")
 
 [node name="Bricks" type="TileMapLayer" parent="." unique_id=39695893]
-tile_map_data = PackedByteArray("AAAGAO3/AAACAAMAAAAHAO3/AAACAAMAAAAIAO3/AAACAAMAAAAJAO3/AAADAAMAAAAFAO3/AAABAAMAAAAGAOz/AAACAAIAAAAHAOz/AAACAAIAAAAHAOv/AAACAAIAAAAIAOv/AAACAAIAAAAIAOz/AAACAAIAAAAIAOr/AAACAAIAAAAHAOr/AAACAAIAAAAHAOn/AAACAAIAAAAGAOr/AAACAAIAAAAGAOv/AAACAAIAAAAGAOn/AAACAAIAAAAIAOn/AAACAAIAAAAIAOj/AAACAAIAAAAHAOj/AAACAAIAAAAGAOj/AAACAAIAAAAJAOz/AAADAAIAAAAJAOv/AAADAAIAAAAJAOr/AAADAAIAAAAJAOn/AAADAAIAAAAJAOj/AAADAAIAAAAFAOz/AAABAAIAAAAFAOv/AAABAAIAAAAFAOr/AAABAAIAAAAFAOn/AAABAAIAAAAFAOj/AAABAAIAAAAFAOf/AAABAAEAAAAGAOf/AAACAAEAAAAHAOf/AAACAAEAAAAIAOf/AAACAAEAAAAJAOf/AAADAAEAAAASAPf/AAAAAAEAAAASAPj/AAAAAAEAAAASAPn/AAAAAAEAAAASAPr/AAAAAAEAAAASAPv/AAAAAAIAAAATAPv/AAABAAAAAAAUAPv/AAACAAAAAAAUAPz/AAAAAAEAAAAUAP3/AAAAAAEAAAAUAP7/AAAAAAIAAAASAPb/AAAAAAEAAAASAPX/AAAAAAEAAAASAPT/AAAAAAEAAAAeAPr/AAAAAAEAAAAeAPn/AAAAAAAAAAASAPP/AAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAGAO3/AAACAAMAAAAHAO3/AAACAAMAAAAIAO3/AAACAAMAAAAJAO3/AAADAAMAAAAFAO3/AAABAAMAAAAGAOz/AAACAAIAAAAHAOz/AAACAAIAAAAHAOv/AAACAAIAAAAIAOv/AAACAAIAAAAIAOz/AAACAAIAAAAIAOr/AAACAAIAAAAHAOr/AAACAAIAAAAHAOn/AAACAAIAAAAGAOr/AAACAAIAAAAGAOv/AAACAAIAAAAGAOn/AAACAAIAAAAIAOn/AAACAAIAAAAIAOj/AAACAAIAAAAHAOj/AAACAAIAAAAGAOj/AAACAAIAAAAJAOz/AAADAAIAAAAJAOv/AAADAAIAAAAJAOr/AAADAAIAAAAJAOn/AAADAAIAAAAJAOj/AAADAAIAAAAFAOz/AAABAAIAAAAFAOv/AAABAAIAAAAFAOr/AAABAAIAAAAFAOn/AAABAAIAAAAFAOj/AAABAAIAAAAFAOf/AAABAAEAAAAGAOf/AAACAAEAAAAHAOf/AAACAAEAAAAIAOf/AAACAAEAAAAJAOf/AAADAAEAAAASAPj/AAACAAAAAAASAPn/AAAAAAEAAAASAPr/AAAAAAEAAAASAPv/AAAAAAIAAAATAPv/AAABAAAAAAAUAPv/AAACAAAAAAAUAPz/AAAAAAEAAAAUAP3/AAAAAAEAAAAUAP7/AAAAAAIAAAASAPb/AAADAAAAAAASAPX/AAAAAAEAAAASAPT/AAAAAAEAAAAeAPr/AAAAAAEAAAAeAPn/AAAAAAAAAAASAPP/AAAAAAAAAAA=")
 tile_set = SubResource("TileSet_w0qac")
 
 [node name="Shadow" type="TileMapLayer" parent="." unique_id=1827692680]
@@ -277,14 +276,10 @@ one_way_collision_margin = 1.7
 polygon = PackedVector2Array(176, -304, 174, -409, 77, -408, 64, -342, 64, -333, 88, -312, 88, -384, 94, -392, 147, -392, 152, -387, 152, -304)
 
 [node name="wall" type="CollisionPolygon2D" parent="Node2D/StaticBody2D" unique_id=1839602203]
-polygon = PackedVector2Array(292, -161, 291, -72, 297, -68, 323, -68, 323, -22, 332, -20, 336, -17, 336, -26, 332, -27, 332, -74, 300, -75, 300, -161)
+polygon = PackedVector2Array(291, -116, 291, -72, 297, -68, 323, -68, 323, -22, 332, -20, 336, -17, 336, -26, 332, -27, 332, -74, 300, -75, 300, -122, 292, -125, 288, -125, 288, -116)
 
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Node2D/StaticBody2D" unique_id=1056633472]
-polygon = PackedVector2Array(322, -196, 256, -263, 224, -263, 176, -305, 176, -272, 224, -224, 256, -224, 320, -160, 352, -160, 368, -144, 465, -144, 481, -160, 657, -160, 705, -208, 785, -208, 801, -224, 817, -224, 832, -239, 832, -288, 820, -288, 800, -258, 785, -247, 705, -234, 657, -192, 480, -180, 465, -177, 368, -178, 352, -196)
-
-[node name="ItemCollectible" parent="." unique_id=1326188065 instance=ExtResource("8_3qmij")]
-position = Vector2(0, -114)
-item = ExtResource("9_kb5eu")
+polygon = PackedVector2Array(322, -196, 256, -263, 224, -263, 176, -305, 176, -272, 224, -224, 256, -224, 292, -188, 292, -156, 288, -156, 288, -147, 295, -147, 298, -148, 301, -153, 301, -179, 320, -160, 352, -160, 368, -144, 465, -144, 481, -160, 657, -160, 705, -208, 785, -208, 801, -224, 817, -224, 832, -239, 832, -288, 820, -288, 800, -258, 785, -247, 705, -234, 657, -192, 480, -180, 465, -177, 368, -178, 352, -196)
 
 [node name="ItemCollectible2" parent="." unique_id=401735841 instance=ExtResource("8_3qmij")]
 position = Vector2(673, -34)
