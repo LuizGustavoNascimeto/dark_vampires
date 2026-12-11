@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://x3rl3piosjnc" path="res://character/knight.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://drwffw7fcd7s7" path="res://level_1.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://dq075bgaf7mty" path="res://level_2.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dpqh64ndso3tx" path="res://level_3.tscn" id="3_1bvp3"]
 
 [node name="Main" type="Node2D" unique_id=513364001]
 
@@ -10,6 +11,9 @@
 
 [node name="Level 2" parent="." unique_id=1437047550 instance=ExtResource("2_h2yge")]
 position = Vector2(832, -288)
+
+[node name="level_3" parent="." unique_id=1224327325 instance=ExtResource("3_1bvp3")]
+position = Vector2(1616, -800)
 
 [node name="CharacterBody2D" parent="." unique_id=1483664131 instance=ExtResource("1_ig7tw")]
 y_sort_enabled = true
