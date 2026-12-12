@@ -62,11 +62,54 @@ theme_override_font_sizes/font_size = 64
 text = "Jogar"
 flat = true
 
+[node name="CreditsButton" type="Button" parent="Container/HBoxContainer/VBoxContainer" unique_id=334762394]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 64
+text = "Créditos"
+flat = true
+
 [node name="Quit" type="Button" parent="Container/HBoxContainer/VBoxContainer" unique_id=1365086698]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 64
 text = "Sair"
+flat = true
+
+[node name="Credits" type="VBoxContainer" parent="." unique_id=1472142595]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = -280.0
+offset_right = 520.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 28
+
+[node name="Text" type="Label" parent="Credits" unique_id=237400368]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 28
+text = "Pedro Henrique Godoi Riva, Artista Técnico: Arte gráfica, animações na engine e montagem do Level Design, efeitos sonoros e músicas do jogo.
+
+Luiz Gustavo Da Silva Nascimento Ferreira, Programador: responsável por toda a implementação do jogo.
+
+Todas as imagens foram feitas manualmente, somente com inspirações. Foi utilizado IA, pelo Cursor, para entender melhor o funcionamento em questão de código."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="Credits" unique_id=334762395]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 48
+text = "Voltar"
 flat = true
 
 [node name="Loading" type="Label" parent="." unique_id=1365086699]
