@@ -25,15 +25,21 @@ var _spawn_position: Vector2
 var _cooldown_left := 0.0
 var _move_lock_left := 0.0
 var _dead := false
+var _life_id := 0
 var _collision_layer: int
 var _collision_mask: int
 
 func _ready() -> void:
+	add_to_group("respawns_on_death")
 	_collision_layer = collision_layer
 	_collision_mask = collision_mask
 	health = max_health
 	_spawn_position = global_position
 	target = get_tree().get_first_node_in_group("player")
+
+func reset_to_spawn() -> void:
+	_life_id += 1
+	_apply_spawn_state()
 
 func take_damage(amount: int, _attacker_pos: Vector2) -> void:
 	if _dead or health <= 0:
@@ -46,6 +52,7 @@ func take_damage(amount: int, _attacker_pos: Vector2) -> void:
 	_flash()
 
 func _die() -> void:
+	var life := _life_id
 	_dead = true
 	velocity = Vector2.ZERO
 	machine.change_to("Idle")
@@ -54,20 +61,25 @@ func _die() -> void:
 	_set_physics_active.call_deferred(false)
 
 	await get_tree().create_timer(respawn_time).timeout
-	if not is_inside_tree():
+	if life != _life_id or not is_inside_tree():
 		return
-	await _respawn()
+	await _respawn(life)
 
-func _respawn() -> void:
+func _respawn(life: int) -> void:
 	_set_physics_active(false)
 	global_position = _spawn_position
 	velocity = Vector2.ZERO
 	force_update_transform()
 	PhysicsServer2D.body_set_state(get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM, global_transform)
 	await get_tree().physics_frame
-	if not is_inside_tree():
+	if life != _life_id or not is_inside_tree():
 		return
+	_apply_spawn_state()
 
+func _apply_spawn_state() -> void:
+	_dead = false
+	global_position = _spawn_position
+	velocity = Vector2.ZERO
 	health = max_health
 	_cooldown_left = 0.0
 	_move_lock_left = 0.0
@@ -77,7 +89,6 @@ func _respawn() -> void:
 	_set_physics_active(true)
 	hitbox.monitorable = false
 	visible = true
-	_dead = false
 	machine.set_physics_process(true)
 	machine.change_to("Idle")
 

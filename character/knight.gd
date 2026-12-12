@@ -273,8 +273,22 @@ func reduce_health(dmg: int, invincible := true) -> void:
 
 
 func die() -> void:
-	print("na teoria vc morreu, mas toma mais 100 de vida ai seu canalha")
+	if Checkpoint.active_point != null:
+		Checkpoint.respawn_world(self)
+		return
 	health = 100
+	health_bar.health = health
+
+func revive_at_checkpoint() -> void:
+	health = max_health
+	health_bar.health = health
+	stamina = max_stamina
+	stamina_bar.stamina = stamina
+	velocity = Vector2.ZERO
+	state = States_enum.IDLE
+	is_invencible = false
+	hide_interaction()
+	update_hurtbox_collision()
 
 
 # ───────────── Stamina ─────────────

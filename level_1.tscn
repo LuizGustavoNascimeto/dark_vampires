@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cfocp2b7p4t6x" path="res://itens/item_collectible.tscn" id="8_3qmij"]
 [ext_resource type="Resource" uid="uid://cn5semtp01tqt" path="res://itens/couraca-berserk/couraca-berserk.tres" id="10_lfy8a"]
 [ext_resource type="PackedScene" uid="uid://ddmialixuydds" path="res://NPCs/dummy/dummy.tscn" id="12_3o2xh"]
+[ext_resource type="PackedScene" path="res://scenario/checkpoint.tscn" id="12_27bay"]
 [ext_resource type="PackedScene" uid="uid://c166100uit4mm" path="res://NPCs/skeleton/skeleton.tscn" id="13_duihb"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_38et7"]
@@ -296,3 +297,6 @@ position = Vector2(837, -218)
 
 [node name="Skeleton3" parent="." unique_id=1352144965 instance=ExtResource("13_duihb")]
 position = Vector2(852, -172)
+
+[node name="Checkpoint" parent="." unique_id=1470725869 instance=ExtResource("12_27bay")]
+position = Vector2(105, -109)

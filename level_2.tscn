@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://d2dpvi8yq1uaf" path="res://scenario/secret_wall.gd" id="6_secret"]
 [ext_resource type="PackedScene" uid="uid://c166100uit4mm" path="res://NPCs/skeleton/skeleton.tscn" id="7_7j8ne"]
 [ext_resource type="Script" uid="uid://x6xxgcektrop" path="res://scenario/acid_lake.gd" id="8_acid"]
+[ext_resource type="PackedScene" path="res://scenario/checkpoint.tscn" id="10_15wb7"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ehv2h"]
 
@@ -347,3 +348,6 @@ position = Vector2(1166, -242)
 
 [node name="Skeleton" parent="." unique_id=1934854136 instance=ExtResource("7_7j8ne")]
 position = Vector2(196, -102)
+
+[node name="Checkpoint" parent="." unique_id=1085106951 instance=ExtResource("10_15wb7")]
+position = Vector2(878, -481)
