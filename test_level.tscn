@@ -293,9 +293,6 @@ item = ExtResource("9_lowby")
 y_sort_enabled = true
 scale = Vector2(1, 1)
 
-[node name="InteractionBox" parent="CharacterBody2D/CanvasLayer" parent_id_path=PackedInt32Array(1483664131, 1527292706) index="3" unique_id=390777913]
-visible = true
-
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1126270920]
 unique_name_in_owner = true
 zoom = Vector2(2.5, 2.5)

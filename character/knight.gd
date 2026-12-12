@@ -10,6 +10,8 @@ const ATTACK_DAMAGE := 24
 var STAMINA_RECOVER_RATE := 90.0 # por segundo
 const HEAL_AMOUNT := 120 # ajuste como quiser
 const HIT_FRAMES := [2, 3]
+const KEY_E := preload("res://ui/teclas/tecla-e.png")
+const KEY_A := preload("res://ui/teclas/tecla-a.png")
 var hit_targets: Array[Node] = [] 
 # ───────────── Nodes ─────────────
 @onready var body_sprite: AnimatedSprite2D = $Visual/BodySprite
@@ -30,6 +32,7 @@ var hit_targets: Array[Node] = []
 @onready var inventory: Control = %Inventory  
 @onready var interaction_box: PanelContainer = %InteractionBox
 @onready var interaction_label: Label = %InteractionLabel
+@onready var interaction_key: TextureRect = $CanvasLayer/InteractionBox/HBoxContainer/TextureRect
 
 @onready var dust_particles: GPUParticles2D = $Particles/DustParticles
 @onready var blood_particles_2d: GPUParticles2D = $Particles/BloodParticles2D
@@ -64,6 +67,7 @@ var is_invencible := false
 #INVETORY
 var equipped_charm: ItemData = null
 var berserk_active := false
+var _using_pad := false
 
 # VISUALS
 var _curr_order: String = ""
@@ -87,6 +91,8 @@ func _ready() -> void:
 	
 	hitbox.monitoring = false
 	update_hitbox_rotation()
+	interaction_box.visible = false
+	_apply_interact_icon()
 
 
 func _physics_process(delta: float) -> void:
@@ -289,7 +295,28 @@ func recover_stamina(delta: float) -> void:
 	if stamina >= max_stamina:
 		is_recovering_stamina = false
 		
+func _input(event: InputEvent) -> void:
+	var pad := false
+	if event is InputEventJoypadButton:
+		pad = true
+	elif event is InputEventJoypadMotion:
+		if abs(event.axis_value) < 0.4:
+			return
+		pad = true
+	elif event is InputEventKey or event is InputEventMouseButton:
+		pad = false
+	else:
+		return
+	if pad == _using_pad:
+		return
+	_using_pad = pad
+	_apply_interact_icon()
+
+func _apply_interact_icon() -> void:
+	interaction_key.texture = KEY_A if _using_pad else KEY_E
+
 func show_interaction(text: String) -> void:
+	_apply_interact_icon()
 	interaction_label.text = text
 	interaction_box.visible = true
 

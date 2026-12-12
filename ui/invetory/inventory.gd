@@ -3,6 +3,10 @@ extends Control
 signal charms_changed
 
 const SLOT_SCENE = preload("res://ui/invetory/slot.tscn")
+const KEY_E := preload("res://ui/teclas/tecla-e.png")
+const KEY_Q := preload("res://ui/teclas/tecla-q.png")
+const KEY_RB := preload("res://ui/teclas/tecla_rb.png")
+const KEY_LB := preload("res://ui/teclas/tecla_lb.png")
 
 const TAB_ACTIVE := Color.WHITE
 const TAB_INACTIVE := Color(0.55, 0.55, 0.55)
@@ -17,9 +21,12 @@ const TAB_INACTIVE := Color(0.55, 0.55, 0.55)
 @onready var circle: Control = %Charms
 
 @onready var tab_entries: Array[Control] = [%ItemsTab, %CharmsTab]
+@onready var e_icon: TextureRect = $PanelContainer/MarginContainer/VBoxContainer/TabsHeader/CharmsTab/HBoxContainer/KeyIcon
+@onready var q_icon: TextureRect = $PanelContainer/MarginContainer/VBoxContainer/TabsHeader/ItemsTab/HBoxContainer/KeyIcon
 
 signal charm_equipped(charm: ItemData)
 var equipped_charm: ItemData = null
+var _using_pad := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS # works while the game is paused
@@ -80,6 +87,7 @@ func _show_item(item: ItemData) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	_track_device(event)
 	if event.is_action_pressed("ui_inventory"):
 		_toggle()
 		get_viewport().set_input_as_handled()
@@ -95,6 +103,24 @@ func _input(event: InputEvent) -> void:
 		_select_tab(0)
 		get_viewport().set_input_as_handled()
 
+
+func _track_device(event: InputEvent) -> void:
+	var pad := false
+	if event is InputEventJoypadButton:
+		pad = true
+	elif event is InputEventJoypadMotion:
+		if abs(event.axis_value) < 0.4:
+			return
+		pad = true
+	elif event is InputEventKey or event is InputEventMouseButton:
+		pad = false
+	else:
+		return
+	if pad == _using_pad:
+		return
+	_using_pad = pad
+	e_icon.texture = KEY_RB if pad else KEY_E
+	q_icon.texture = KEY_LB if pad else KEY_Q
 
 func _toggle() -> void:
 	visible = not visible
