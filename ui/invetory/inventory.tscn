@@ -26,6 +26,7 @@ texture = ExtResource("4_245gl")
 [sub_resource type="Theme" id="Theme_eyepf"]
 
 [node name="Inventory" type="Control" unique_id=629074157 groups=["inventory"]]
+clip_contents = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -35,6 +36,7 @@ grow_vertical = 2
 script = ExtResource("1_ie5nc")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=641418510]
+clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -130,27 +132,35 @@ theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 16
 columns = 4
 
-[node name="Detalhes" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Itens/VContainer" unique_id=1141151379]
+[node name="DetailsScroll" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Itens/VContainer" unique_id=1141151380]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Detalhes" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Itens/VContainer/DetailsScroll" unique_id=1141151379]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 16
 
-[node name="Icon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Itens/VContainer/Detalhes" unique_id=493918464]
+[node name="Icon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Itens/VContainer/DetailsScroll/Detalhes" unique_id=493918464]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(256, 256)
+custom_minimum_size = Vector2(160, 160)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TitleLabel" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Itens/VContainer/Detalhes" unique_id=688101945 instance=ExtResource("2_d18mu")]
+[node name="TitleLabel" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Itens/VContainer/DetailsScroll/Detalhes" unique_id=688101945 instance=ExtResource("2_d18mu")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Description" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Itens/VContainer/Detalhes" unique_id=1094218581]
+[node name="Description" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs/Itens/VContainer/DetailsScroll/Detalhes" unique_id=1094218581]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
-autowrap_mode = 2
+autowrap_mode = 3
 
 [node name="Charms" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/Tabs" unique_id=1064520469]
 unique_name_in_owner = true

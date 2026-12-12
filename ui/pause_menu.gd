@@ -1,0 +1,40 @@
+extends Control
+
+@onready var menu: VBoxContainer = $Panel/Margin/Menu
+@onready var credits: VBoxContainer = $Panel/Margin/Credits
+@onready var credits_button: Button = $Panel/Margin/Menu/CreditsButton
+@onready var back: Button = $Panel/Margin/Credits/Back
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	visible = false
+	credits_button.pressed.connect(_show_credits)
+	back.pressed.connect(_show_menu)
+	$Panel/Margin/Menu/Quit.pressed.connect(func() -> void: get_tree().quit())
+
+func _input(event: InputEvent) -> void:
+	if not event.is_action_pressed("ui_cancel"):
+		return
+	var inventory := get_tree().get_first_node_in_group("inventory")
+	if inventory and inventory.visible:
+		return
+	if not visible and event is InputEventJoypadButton:
+		return
+	_toggle()
+	get_viewport().set_input_as_handled()
+
+func _toggle() -> void:
+	visible = not visible
+	get_tree().paused = visible
+	if visible:
+		_show_menu()
+
+func _show_credits() -> void:
+	menu.hide()
+	credits.show()
+	back.grab_focus()
+
+func _show_menu() -> void:
+	credits.hide()
+	menu.show()
+	credits_button.grab_focus()

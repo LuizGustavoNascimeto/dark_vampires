@@ -1,12 +1,20 @@
 extends Area2D
 
 @export var wall: TileMapLayer
+@export var hidden_until_open: Array[NodePath] = []
 
 var _opened := false
+var _hidden_nodes: Array[Node] = []
 
 func _ready() -> void:
 	if wall == null:
 		wall = get_node_or_null("../Cave") as TileMapLayer
+	for path in hidden_until_open:
+		var node := get_node_or_null(path)
+		if node == null:
+			continue
+		_hidden_nodes.append(node)
+		_set_revealed(node, false)
 	monitoring = true
 	collision_layer = 0
 	body_entered.connect(_on_body_entered)
@@ -34,4 +42,24 @@ func _hide_wall() -> void:
 		return
 	_opened = true
 	wall.visible = false
+	for node in _hidden_nodes:
+		_set_revealed(node, true)
 	set_physics_process(false)
+
+func _set_revealed(node: Node, revealed: bool) -> void:
+	if node is CanvasItem:
+		node.visible = revealed
+	if node is CollisionObject2D:
+		if revealed:
+			node.collision_layer = node.get_meta("saved_layer", node.collision_layer)
+			node.collision_mask = node.get_meta("saved_mask", node.collision_mask)
+			node.process_mode = Node.PROCESS_MODE_INHERIT
+		else:
+			node.set_meta("saved_layer", node.collision_layer)
+			node.set_meta("saved_mask", node.collision_mask)
+			node.collision_layer = 0
+			node.collision_mask = 0
+			node.process_mode = Node.PROCESS_MODE_DISABLED
+	var hurtbox := node.get_node_or_null("Hurtbox")
+	if hurtbox is Area2D:
+		hurtbox.monitorable = revealed

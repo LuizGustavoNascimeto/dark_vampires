@@ -89,6 +89,10 @@ func _show_item(item: ItemData) -> void:
 func _input(event: InputEvent) -> void:
 	_track_device(event)
 	if event.is_action_pressed("ui_inventory"):
+		var pause_menu := get_tree().get_first_node_in_group("pause_menu")
+		if pause_menu and pause_menu.visible:
+			get_viewport().set_input_as_handled()
+			return
 		_toggle()
 		get_viewport().set_input_as_handled()
 	elif not visible:
