@@ -16,6 +16,15 @@ func _ready() -> void:
 	quit.pressed.connect(_on_quit)
 	play.grab_focus()
 
+func _unhandled_input(event: InputEvent) -> void:
+	if not event is InputEventJoypadButton or not event.is_action_pressed("interact"):
+		return
+	var focused := get_viewport().gui_get_focus_owner() as BaseButton
+	if focused == null or focused.disabled or not focused.is_visible_in_tree():
+		return
+	focused.pressed.emit()
+	get_viewport().set_input_as_handled()
+
 func _show_credits() -> void:
 	menu.hide()
 	credits.show()

@@ -25,9 +25,16 @@ func _input(event: InputEvent) -> void:
 	var inventory := get_tree().get_first_node_in_group("inventory")
 	if inventory and inventory.visible:
 		return
-	if not visible and event is InputEventJoypadButton:
-		return
 	_toggle()
+	get_viewport().set_input_as_handled()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible or not event is InputEventJoypadButton or not event.is_action_pressed("interact"):
+		return
+	var focused := get_viewport().gui_get_focus_owner() as BaseButton
+	if focused == null or focused.disabled or not focused.is_visible_in_tree():
+		return
+	focused.pressed.emit()
 	get_viewport().set_input_as_handled()
 
 func _toggle() -> void:
