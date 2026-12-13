@@ -28,15 +28,6 @@ fallback = true
 y_sort_enabled = true
 scale = Vector2(1, 1)
 
-[node name="Flask1" parent="CharacterBody2D/CanvasLayer/Flasks" index="0"]
-layout_mode = 2
-
-[node name="Flask2" parent="CharacterBody2D/CanvasLayer/Flasks" index="1"]
-layout_mode = 2
-
-[node name="Flask3" parent="CharacterBody2D/CanvasLayer/Flasks" index="2"]
-layout_mode = 2
-
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1312146721]
 unique_name_in_owner = true
 zoom = Vector2(2.5, 2.5)

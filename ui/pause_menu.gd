@@ -19,6 +19,9 @@ func _input(event: InputEvent) -> void:
 	if death and death.visible:
 		get_viewport().set_input_as_handled()
 		return
+	var story := get_tree().get_first_node_in_group("story_panel")
+	if story and story.visible:
+		return
 	var inventory := get_tree().get_first_node_in_group("inventory")
 	if inventory and inventory.visible:
 		return
@@ -36,9 +39,9 @@ func _toggle() -> void:
 func _show_credits() -> void:
 	menu.hide()
 	credits.show()
-	back.grab_focus()
+	back.grab_focus.call_deferred()
 
 func _show_menu() -> void:
 	credits.hide()
 	menu.show()
-	credits_button.grab_focus()
+	credits_button.grab_focus.call_deferred()

@@ -10,6 +10,14 @@ const ATTACK_DAMAGE := 24
 var STAMINA_RECOVER_RATE := 90.0 # por segundo
 const HEAL_AMOUNT := 120 # ajuste como quiser
 const FLASK_CHARGES := 3
+const INTRO_BODY := "Você abre os olhos no limiar do véu. É um sonhador, cabe a você arrancar os males que apodrecem este mundo.
+
+Os filtros dos sonhos marcam o lugar onde a sua alma pode voltar. Quando os esqueletos se erguerem, golpeie-os."
+const RETURN_BODY := "Você fecha os olhos e o véu se abre de novo. Os males lembram o seu nome e voltam mais firmes."
+const FLASK_BODY := "O vidro esquenta na mão. Três goles desse vermelho fecham a carne. Agora eles são seus, beba quando a dor apertar."
+const ENDING_BODY := "O último mal se desfaz em pó. O véu fica quieto... por um instante.
+
+Se sonhar de novo, os esqueletos vão reconhecê-lo, e vão doer mais."
 const HIT_FRAMES := [2, 3]
 const KEY_E := preload("res://ui/teclas/tecla-e.png")
 const KEY_A := preload("res://ui/teclas/tecla-a.png")
@@ -31,6 +39,7 @@ var hit_targets: Array[Node] = []
 @onready var health_bar = $CanvasLayer/Healthbar
 @onready var stamina_bar = $CanvasLayer/Staminabar
 @onready var flasks: HBoxContainer = $CanvasLayer/Flasks
+@onready var story: Control = $CanvasLayer/StoryPanel
 @onready var inventory: Control = %Inventory  
 @onready var interaction_box: PanelContainer = %InteractionBox
 @onready var interaction_label: Label = %InteractionLabel
@@ -73,6 +82,8 @@ var berserk_active := false
 var _using_pad := false
 var has_flask := false
 var flask_charges := 0
+var _intro_shown := false
+var _ending_shown := false
 
 # VISUALS
 var _curr_order: String = ""
@@ -99,6 +110,7 @@ func _ready() -> void:
 	update_hitbox_rotation()
 	interaction_box.visible = false
 	_apply_interact_icon()
+	call_deferred("_show_intro")
 
 
 func _physics_process(delta: float) -> void:
@@ -374,6 +386,30 @@ func _on_item_collected(item: ItemData) -> void:
 	has_flask = true
 	flask_charges = FLASK_CHARGES
 	flasks.set_charges(flask_charges, true)
+	story.open("O frasco", FLASK_BODY, "Guardar", _close_story)
+
+func _show_intro() -> void:
+	if _intro_shown:
+		return
+	_intro_shown = true
+	if DreamCycle.cycle == 0:
+		story.open("O sonhador", INTRO_BODY, "Seguir", _close_story)
+	else:
+		story.open("O sonho volta", RETURN_BODY, "Seguir", _close_story)
+
+func _close_story() -> void:
+	get_tree().paused = false
+
+func show_ending() -> void:
+	if _ending_shown:
+		return
+	_ending_shown = true
+	story.open("O véu quieto", ENDING_BODY, "Sonhar de novo", _dream_again)
+
+func _dream_again() -> void:
+	DreamCycle.advance()
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://main.tscn")
 
 func update_hitbox_rotation() -> void:
 	if not is_zero_approx(last_move_direction.x):

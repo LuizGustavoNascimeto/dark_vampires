@@ -103,6 +103,10 @@ func _input(event: InputEvent) -> void:
 		if pause_menu and pause_menu.visible:
 			get_viewport().set_input_as_handled()
 			return
+		var story := get_tree().get_first_node_in_group("story_panel")
+		if story and story.visible:
+			get_viewport().set_input_as_handled()
+			return
 		_toggle()
 		get_viewport().set_input_as_handled()
 	elif not visible:

@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://x3rl3piosjnc"]
 
 [ext_resource type="Script" uid="uid://dglj5y72lul13" path="res://character/knight.gd" id="1_cdlor"]
-[ext_resource type="PackedScene" uid="uid://bbg2r8inobfg8" path="res://ui/invetory/inventory.tscn" id="3_e8yhs"]
-[ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="3_pause"]
-[ext_resource type="Script" path="res://ui/flask_bar.gd" id="14_flask"]
-[ext_resource type="Texture2D" path="res://ui/health_bottle.png" id="15_full"]
 [ext_resource type="PackedScene" path="res://ui/death_screen.tscn" id="3_death"]
+[ext_resource type="PackedScene" uid="uid://bbg2r8inobfg8" path="res://ui/invetory/inventory.tscn" id="3_e8yhs"]
 [ext_resource type="Script" uid="uid://ck8vnd6agkbg5" path="res://character/hurt_box.gd" id="3_k7jq0"]
+[ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="3_pause"]
 [ext_resource type="PackedScene" uid="uid://ctxustvie4kw5" path="res://ui/healthbar/healthbar.tscn" id="4_48eb5"]
 [ext_resource type="Texture2D" uid="uid://c7rpsuxgxxhu3" path="res://character/sheets/knightAttack-sword-Sheet.png" id="5_pcanv"]
 [ext_resource type="PackedScene" uid="uid://cefn7io6pupsa" path="res://ui/staminabar/staminabar.tscn" id="5_vtwkr"]
@@ -23,9 +21,12 @@
 [ext_resource type="Texture2D" uid="uid://py6nklum1xob" path="res://character/sheets/knightRun-shield-Sheet.png" id="12_633iw"]
 [ext_resource type="Texture2D" uid="uid://c6p21ckks54in" path="res://ui/invetory/ui-slot.png" id="12_pcanv"]
 [ext_resource type="Texture2D" uid="uid://do8ipatrwqjhj" path="res://ui/teclas/tecla-e.png" id="13_rxt02"]
+[ext_resource type="Script" uid="uid://t3otxkhmxo6" path="res://ui/flask_bar.gd" id="14_flask"]
+[ext_resource type="Texture2D" uid="uid://b4l5nnwc8takd" path="res://ui/health_bottle.png" id="15_full"]
 [ext_resource type="Texture2D" uid="uid://cj00j1m4o4676" path="res://character/sheets/knightDrink-Sheet.png" id="15_hmy3h"]
 [ext_resource type="Texture2D" uid="uid://cbsa48x3xgxdo" path="res://character/sheets/knightIdle-Sheet.png" id="16_cmysg"]
 [ext_resource type="Texture2D" uid="uid://b7k7q0c8pyeqw" path="res://character/sheets/knightRun-Sheet.png" id="17_hrlcg"]
+[ext_resource type="PackedScene" path="res://ui/story_panel.tscn" id="17_story"]
 [ext_resource type="AudioStream" uid="uid://ciffepu4ctre6" path="res://character/swing_sword.wav" id="23_dajtm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_a25ih"]
@@ -2454,7 +2455,7 @@ offset_right = 220.0
 offset_bottom = 43.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Flasks" type="HBoxContainer" parent="CanvasLayer"]
+[node name="Flasks" type="HBoxContainer" parent="CanvasLayer" unique_id=1311064563]
 visible = false
 offset_left = 20.0
 offset_top = 48.0
@@ -2463,28 +2464,34 @@ offset_bottom = 68.0
 theme_override_constants/separation = 6
 script = ExtResource("14_flask")
 
-[node name="Flask1" type="TextureRect" parent="CanvasLayer/Flasks"]
+[node name="Flask1" type="TextureRect" parent="CanvasLayer/Flasks" unique_id=1205892651]
 custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
 texture = ExtResource("15_full")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Flask2" type="TextureRect" parent="CanvasLayer/Flasks"]
+[node name="Flask2" type="TextureRect" parent="CanvasLayer/Flasks" unique_id=1723975586]
 custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
 texture = ExtResource("15_full")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Flask3" type="TextureRect" parent="CanvasLayer/Flasks"]
+[node name="Flask3" type="TextureRect" parent="CanvasLayer/Flasks" unique_id=96966635]
 custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
 texture = ExtResource("15_full")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("3_pause")]
+[node name="PauseMenu" parent="CanvasLayer" unique_id=807867753 instance=ExtResource("3_pause")]
 
-[node name="DeathScreen" parent="CanvasLayer" instance=ExtResource("3_death")]
+[node name="DeathScreen" parent="CanvasLayer" unique_id=1301362221 instance=ExtResource("3_death")]
 z_index = 10
+
+[node name="StoryPanel" parent="CanvasLayer" unique_id=1909337104 instance=ExtResource("17_story")]
+z_index = 12
 
 [node name="Inventory" parent="CanvasLayer" unique_id=629074157 instance=ExtResource("3_e8yhs")]
 unique_name_in_owner = true

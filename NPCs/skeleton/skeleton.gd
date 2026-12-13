@@ -10,6 +10,7 @@ const DAMAGE_POPUP := preload("res://NPCs/dummy/damagePopup.tscn")
 @export var recover_time := 0.2
 @export var max_health := 40
 @export var respawn_time := 1.0
+@export var finale := false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var hitbox: Area2D = $Hitbox
@@ -31,6 +32,11 @@ var _collision_mask: int
 
 func _ready() -> void:
 	add_to_group("respawns_on_death")
+	if finale:
+		add_to_group("dream_finale")
+	if DreamCycle.cycle > 0:
+		max_health = maxi(int(round(max_health * DreamCycle.health_multiplier())), 1)
+		attack_damage = maxi(int(round(attack_damage * DreamCycle.damage_multiplier())), 1)
 	_collision_layer = collision_layer
 	_collision_mask = collision_mask
 	health = max_health
@@ -58,6 +64,8 @@ func _die() -> void:
 	machine.set_physics_process(false)
 	visible = false
 	_set_physics_active.call_deferred(false)
+	if finale:
+		call_deferred("_check_finale")
 
 	# Respawn automático desligado. O botão Reviver chama reset_to_spawn().
 	# var life := _life_id
@@ -65,6 +73,17 @@ func _die() -> void:
 	# if life != _life_id or not is_inside_tree():
 	# 	return
 	# await _respawn(life)
+
+func is_defeated() -> bool:
+	return _dead
+
+func _check_finale() -> void:
+	for node in get_tree().get_nodes_in_group("dream_finale"):
+		if not node.has_method("is_defeated") or not node.is_defeated():
+			return
+	var player := get_tree().get_first_node_in_group("player")
+	if player and player.has_method("show_ending"):
+		player.show_ending()
 
 func _respawn(life: int) -> void:
 	_set_physics_active(false)
