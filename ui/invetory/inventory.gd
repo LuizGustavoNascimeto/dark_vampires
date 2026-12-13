@@ -25,6 +25,7 @@ const TAB_INACTIVE := Color(0.55, 0.55, 0.55)
 @onready var q_icon: TextureRect = $PanelContainer/MarginContainer/VBoxContainer/TabsHeader/ItemsTab/HBoxContainer/KeyIcon
 
 signal charm_equipped(charm: ItemData)
+signal item_collected(item: ItemData)
 var equipped_charm: ItemData = null
 var _using_pad := false
 
@@ -45,11 +46,20 @@ func _ready() -> void:
 
 # Called by collectible items. Returns true if the item fit.
 func add_item(item: ItemData) -> bool:
+	if item.name_code == "health-flask" and _owns(item.name_code):
+		return true
 	items.append(item)
 	_build_slots()
 	if item.type == ItemData.ITEM_TYPE.CHARM:
 		charms_changed.emit()
+	item_collected.emit(item)
 	return true
+
+func _owns(name_code: String) -> bool:
+	for owned in items:
+		if owned.name_code == name_code:
+			return true
+	return false
 
 
 func get_charms() -> Array[ItemData]:

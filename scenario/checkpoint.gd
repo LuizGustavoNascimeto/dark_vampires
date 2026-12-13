@@ -3,14 +3,22 @@ extends Area2D
 
 static var active_point: Checkpoint
 
+@export var fallback := false
+
 @onready var particles: GPUParticles2D = $Particles
 
 var _player_near := false
 
 func _ready() -> void:
+	particles.emitting = false
+	if fallback:
+		visible = false
+		monitoring = false
+		if not is_instance_valid(active_point):
+			active_point = self
+		return
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
-	particles.emitting = false
 
 func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
@@ -40,12 +48,16 @@ func set_selected(selected: bool) -> void:
 	particles.emitting = selected
 
 static func respawn_world(player: Node2D) -> void:
-	if active_point == null:
-		return
-	player.global_position = active_point.global_position + Vector2(0, 28)
+	if is_instance_valid(active_point):
+		var spawn := active_point.global_position
+		if not active_point.fallback:
+			spawn += Vector2(0, 28)
+		player.global_position = spawn
+	else:
+		player.global_position = Vector2.ZERO
 	if player.has_method("revive_at_checkpoint"):
 		player.revive_at_checkpoint()
-	for node in active_point.get_tree().get_nodes_in_group("respawns_on_death"):
+	for node in player.get_tree().get_nodes_in_group("respawns_on_death"):
 		if node.process_mode == Node.PROCESS_MODE_DISABLED:
 			continue
 		if node.has_method("reset_to_spawn"):

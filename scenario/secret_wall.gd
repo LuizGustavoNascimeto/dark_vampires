@@ -18,6 +18,13 @@ func _ready() -> void:
 	monitoring = true
 	collision_layer = 0
 	body_entered.connect(_on_body_entered)
+	call_deferred("_keep_hidden")
+
+func _keep_hidden() -> void:
+	if _opened:
+		return
+	for node in _hidden_nodes:
+		_set_revealed(node, false)
 
 func _physics_process(_delta: float) -> void:
 	if _opened or wall == null:

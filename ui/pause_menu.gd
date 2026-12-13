@@ -15,6 +15,10 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if not event.is_action_pressed("ui_cancel"):
 		return
+	var death := get_tree().get_first_node_in_group("death_screen")
+	if death and death.visible:
+		get_viewport().set_input_as_handled()
+		return
 	var inventory := get_tree().get_first_node_in_group("inventory")
 	if inventory and inventory.visible:
 		return

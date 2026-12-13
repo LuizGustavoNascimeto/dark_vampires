@@ -52,7 +52,6 @@ func take_damage(amount: int, _attacker_pos: Vector2) -> void:
 	_flash()
 
 func _die() -> void:
-	var life := _life_id
 	_dead = true
 	velocity = Vector2.ZERO
 	machine.change_to("Idle")
@@ -60,10 +59,12 @@ func _die() -> void:
 	visible = false
 	_set_physics_active.call_deferred(false)
 
-	await get_tree().create_timer(respawn_time).timeout
-	if life != _life_id or not is_inside_tree():
-		return
-	await _respawn(life)
+	# Respawn automático desligado. O botão Reviver chama reset_to_spawn().
+	# var life := _life_id
+	# await get_tree().create_timer(respawn_time).timeout
+	# if life != _life_id or not is_inside_tree():
+	# 	return
+	# await _respawn(life)
 
 func _respawn(life: int) -> void:
 	_set_physics_active(false)

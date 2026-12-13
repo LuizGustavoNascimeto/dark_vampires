@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://dglj5y72lul13" path="res://character/knight.gd" id="1_cdlor"]
 [ext_resource type="PackedScene" uid="uid://bbg2r8inobfg8" path="res://ui/invetory/inventory.tscn" id="3_e8yhs"]
 [ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="3_pause"]
+[ext_resource type="Script" path="res://ui/flask_bar.gd" id="14_flask"]
+[ext_resource type="Texture2D" path="res://ui/health_bottle.png" id="15_full"]
+[ext_resource type="PackedScene" path="res://ui/death_screen.tscn" id="3_death"]
 [ext_resource type="Script" uid="uid://ck8vnd6agkbg5" path="res://character/hurt_box.gd" id="3_k7jq0"]
 [ext_resource type="PackedScene" uid="uid://ctxustvie4kw5" path="res://ui/healthbar/healthbar.tscn" id="4_48eb5"]
 [ext_resource type="Texture2D" uid="uid://c7rpsuxgxxhu3" path="res://character/sheets/knightAttack-sword-Sheet.png" id="5_pcanv"]
@@ -2451,7 +2454,37 @@ offset_right = 220.0
 offset_bottom = 43.0
 metadata/_edit_use_anchors_ = true
 
+[node name="Flasks" type="HBoxContainer" parent="CanvasLayer"]
+visible = false
+offset_left = 20.0
+offset_top = 48.0
+offset_right = 92.0
+offset_bottom = 68.0
+theme_override_constants/separation = 6
+script = ExtResource("14_flask")
+
+[node name="Flask1" type="TextureRect" parent="CanvasLayer/Flasks"]
+custom_minimum_size = Vector2(20, 20)
+texture = ExtResource("15_full")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Flask2" type="TextureRect" parent="CanvasLayer/Flasks"]
+custom_minimum_size = Vector2(20, 20)
+texture = ExtResource("15_full")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Flask3" type="TextureRect" parent="CanvasLayer/Flasks"]
+custom_minimum_size = Vector2(20, 20)
+texture = ExtResource("15_full")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("3_pause")]
+
+[node name="DeathScreen" parent="CanvasLayer" instance=ExtResource("3_death")]
+z_index = 10
 
 [node name="Inventory" parent="CanvasLayer" unique_id=629074157 instance=ExtResource("3_e8yhs")]
 unique_name_in_owner = true

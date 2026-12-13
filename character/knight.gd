@@ -9,6 +9,7 @@ const ATTACK_COST := 20
 const ATTACK_DAMAGE := 24
 var STAMINA_RECOVER_RATE := 90.0 # por segundo
 const HEAL_AMOUNT := 120 # ajuste como quiser
+const FLASK_CHARGES := 3
 const HIT_FRAMES := [2, 3]
 const KEY_E := preload("res://ui/teclas/tecla-e.png")
 const KEY_A := preload("res://ui/teclas/tecla-a.png")
@@ -29,6 +30,7 @@ var hit_targets: Array[Node] = []
 
 @onready var health_bar = $CanvasLayer/Healthbar
 @onready var stamina_bar = $CanvasLayer/Staminabar
+@onready var flasks: HBoxContainer = $CanvasLayer/Flasks
 @onready var inventory: Control = %Inventory  
 @onready var interaction_box: PanelContainer = %InteractionBox
 @onready var interaction_label: Label = %InteractionLabel
@@ -63,11 +65,14 @@ var dash_direction := Vector2.ZERO
 var animate_dash := 0 # 0 = nenhum, 1 = rolando, 2 = recuo
 
 var is_invencible := false
+var _dead := false
 
 #INVETORY
 var equipped_charm: ItemData = null
 var berserk_active := false
 var _using_pad := false
+var has_flask := false
+var flask_charges := 0
 
 # VISUALS
 var _curr_order: String = ""
@@ -86,6 +91,7 @@ func _ready() -> void:
 	stamina_cooldown_timer.timeout.connect(start_stamina_recovery)
 	invencible_timer.timeout.connect(finish_invencibility)
 	inventory.charm_equipped.connect(_on_charm_equipped)
+	inventory.item_collected.connect(_on_item_collected)
 	body_sprite.animation_finished.connect(_on_body_animation_finished)
 	body_sprite.frame_changed.connect(_on_body_frame_changed)
 	
@@ -263,6 +269,8 @@ func update_hurtbox_collision() -> void:
 
 # ───────────── Vida ─────────────
 func reduce_health(dmg: int, invincible := true) -> void:
+	if _dead:
+		return
 	if invincible:
 		start_invencibility()
 	health -= dmg
@@ -273,13 +281,20 @@ func reduce_health(dmg: int, invincible := true) -> void:
 
 
 func die() -> void:
-	if Checkpoint.active_point != null:
-		Checkpoint.respawn_world(self)
+	if _dead:
 		return
-	health = 100
-	health_bar.health = health
+	_dead = true
+	velocity = Vector2.ZERO
+	# if Checkpoint.active_point != null:
+	# 	Checkpoint.respawn_world(self)
+	# 	return
+	# health = 100
+	# health_bar.health = health
+	hide_interaction()
+	$CanvasLayer/DeathScreen.open()
 
 func revive_at_checkpoint() -> void:
+	_dead = false
 	health = max_health
 	health_bar.health = health
 	stamina = max_stamina
@@ -289,6 +304,9 @@ func revive_at_checkpoint() -> void:
 	is_invencible = false
 	hide_interaction()
 	update_hurtbox_collision()
+	if has_flask:
+		flask_charges = FLASK_CHARGES
+		flasks.set_charges(flask_charges, true)
 
 
 # ───────────── Stamina ─────────────
@@ -340,12 +358,22 @@ func hide_interaction() -> void:
 # ───────────── Heal ─────────────
 func can_start_heal() -> bool:
 	return Input.is_action_just_pressed("heal") \
+		and flask_charges > 0 \
 		and (state == States_enum.IDLE or state == States_enum.WALK)
-		
+
 func heal() -> void:
+	flask_charges -= 1
+	flasks.set_charges(flask_charges, true)
 	state = States_enum.HEAL
 	dust_particles.emitting = false
 	play_animation("heal", last_move_direction)
+
+func _on_item_collected(item: ItemData) -> void:
+	if item.name_code != "health-flask":
+		return
+	has_flask = true
+	flask_charges = FLASK_CHARGES
+	flasks.set_charges(flask_charges, true)
 
 func update_hitbox_rotation() -> void:
 	if not is_zero_approx(last_move_direction.x):
