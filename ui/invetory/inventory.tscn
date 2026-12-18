@@ -76,7 +76,7 @@ stretch_mode = 4
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabsHeader/CharmsTab/HBoxContainer" unique_id=2096211856]
 layout_mode = 2
-text = "Itens"
+text = "Items"
 horizontal_alignment = 1
 
 [node name="Spacer" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/TabsHeader" unique_id=1383072186]

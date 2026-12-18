@@ -2,9 +2,11 @@ extends Area2D
 
 @export var wall: TileMapLayer
 @export var hidden_until_open: Array[NodePath] = []
+@export var also_hide: Array[NodePath] = []
 
 var _opened := false
 var _hidden_nodes: Array[Node] = []
+var _covers: Array[CanvasItem] = []
 
 func _ready() -> void:
 	if wall == null:
@@ -15,6 +17,10 @@ func _ready() -> void:
 			continue
 		_hidden_nodes.append(node)
 		_set_revealed(node, false)
+	for path in also_hide:
+		var cover := get_node_or_null(path)
+		if cover is CanvasItem:
+			_covers.append(cover)
 	monitoring = true
 	collision_layer = 0
 	body_entered.connect(_on_body_entered)
@@ -49,6 +55,8 @@ func _hide_wall() -> void:
 		return
 	_opened = true
 	wall.visible = false
+	for cover in _covers:
+		cover.visible = false
 	for node in _hidden_nodes:
 		_set_revealed(node, true)
 	set_physics_process(false)

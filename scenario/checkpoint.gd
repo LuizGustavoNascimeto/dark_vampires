@@ -8,6 +8,7 @@ static var active_point: Checkpoint
 @onready var particles: GPUParticles2D = $Particles
 
 var _player_near := false
+var _player: Node2D
 
 func _ready() -> void:
 	particles.emitting = false
@@ -24,12 +25,14 @@ func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
 	_player_near = true
-	body.show_interaction("Descansar")
+	_player = body
+	body.show_interaction("Rest")
 
 func _on_body_exited(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
 	_player_near = false
+	_player = null
 	body.hide_interaction()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -43,6 +46,8 @@ func activate() -> void:
 		active_point.set_selected(false)
 	active_point = self
 	set_selected(true)
+	if is_instance_valid(_player) and _player.has_method("restore_vitals"):
+		_player.restore_vitals()
 
 func set_selected(selected: bool) -> void:
 	particles.emitting = selected

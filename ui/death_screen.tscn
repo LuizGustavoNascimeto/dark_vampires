@@ -63,7 +63,7 @@ alignment = 1
 [node name="Title" type="Label" parent="Panel/Margin/Revive"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 42
-text = "Você morreu"
+text = "You died"
 horizontal_alignment = 1
 
 [node name="Row" type="HBoxContainer" parent="Panel/Margin/Revive"]
@@ -83,5 +83,5 @@ layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Reviver"
+text = "Revive"
 flat = true

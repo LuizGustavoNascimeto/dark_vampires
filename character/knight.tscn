@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://c6p21ckks54in" path="res://ui/invetory/ui-slot.png" id="12_pcanv"]
 [ext_resource type="Texture2D" uid="uid://do8ipatrwqjhj" path="res://ui/teclas/tecla-e.png" id="13_rxt02"]
 [ext_resource type="Script" uid="uid://t3otxkhmxo6" path="res://ui/flask_bar.gd" id="14_flask"]
-[ext_resource type="Texture2D" uid="uid://b4l5nnwc8takd" path="res://ui/health_bottle.png" id="15_full"]
+[ext_resource type="Texture2D" uid="uid://b4l5nnwc8takd" path="res://itens/pocao-de-vida/health_bottle.png" id="15_full"]
 [ext_resource type="Texture2D" uid="uid://cj00j1m4o4676" path="res://character/sheets/knightDrink-Sheet.png" id="15_hmy3h"]
 [ext_resource type="Texture2D" uid="uid://cbsa48x3xgxdo" path="res://character/sheets/knightIdle-Sheet.png" id="16_cmysg"]
 [ext_resource type="Texture2D" uid="uid://b7k7q0c8pyeqw" path="res://character/sheets/knightRun-Sheet.png" id="17_hrlcg"]
@@ -2440,12 +2440,14 @@ sprite_frames = SubResource("SpriteFrames_rhh24")
 animation = &"attack_down"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1527292706]
+layer = 10
 
 [node name="Healthbar" parent="CanvasLayer" unique_id=1440226137 instance=ExtResource("4_48eb5")]
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 260.0
 offset_bottom = 28.0
+damage_delay = 2.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Staminabar" parent="CanvasLayer" unique_id=1012860049 instance=ExtResource("5_vtwkr")]

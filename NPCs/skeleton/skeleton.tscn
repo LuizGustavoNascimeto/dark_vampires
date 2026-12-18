@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://kg8d6f60syy" path="res://NPCs/skeleton/idle.gd" id="6_xirfh"]
 [ext_resource type="Script" uid="uid://yuta8hocc3jw" path="res://NPCs/skeleton/walk.gd" id="7_gi0e0"]
 [ext_resource type="Script" uid="uid://d0683fi6576m8" path="res://NPCs/skeleton/attack.gd" id="8_js8tb"]
+[ext_resource type="PackedScene" uid="uid://ctxustvie4kw5" path="res://ui/healthbar/healthbar.tscn" id="9_bar"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gi0e0"]
 atlas = ExtResource("2_m24sh")
@@ -303,15 +304,38 @@ size = Vector2(11, 23)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_js8tb"]
 size = Vector2(17, 16)
 
+[sub_resource type="Gradient" id="Gradient_smoke"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.78, 0.76, 0.74, 0.75, 0.55, 0.54, 0.52, 0.35, 0.4, 0.4, 0.4, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_smoke"]
+gradient = SubResource("Gradient_smoke")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_smoke"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 5.0
+direction = Vector3(0, -1, 0)
+spread = 26.0
+initial_velocity_min = 10.0
+initial_velocity_max = 22.0
+gravity = Vector3(0, -14, 0)
+scale_min = 0.55
+scale_max = 1.35
+color = Color(0.7, 0.68, 0.66, 0.9)
+
 [node name="Skeleton" type="CharacterBody2D" unique_id=2016034028]
 collision_layer = 8
 script = ExtResource("1_l6pw3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=183573704]
 sprite_frames = SubResource("SpriteFrames_b7ax5")
-animation = &"attack_up"
-frame = 1
-frame_progress = 0.4793455
+animation = &"walk_up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=258353154]
 position = Vector2(1, 8)
@@ -347,3 +371,21 @@ script = ExtResource("7_gi0e0")
 
 [node name="Attack" type="Node" parent="StateMachine" unique_id=1704109359]
 script = ExtResource("8_js8tb")
+
+[node name="Healthbar" parent="." unique_id=1517751601 instance=ExtResource("9_bar")]
+offset_left = -14.0
+offset_top = -16.0
+offset_right = 14.0
+offset_bottom = -14.0
+mouse_filter = 2
+
+[node name="DeathSmoke" type="GPUParticles2D" parent="." unique_id=922411170]
+z_index = 1
+position = Vector2(0, -6)
+scale = Vector2(1.5, 1.5)
+emitting = false
+amount = 12
+texture = SubResource("GradientTexture2D_smoke")
+one_shot = true
+explosiveness = 0.45
+process_material = SubResource("ParticleProcessMaterial_smoke")

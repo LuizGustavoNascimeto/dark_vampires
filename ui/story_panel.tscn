@@ -71,7 +71,7 @@ alignment = 1
 [node name="Title" type="Label" parent="Panel/Margin/Box"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
-text = "O sonhador"
+text = "The Dreamer"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -101,5 +101,5 @@ size_flags_horizontal = 4
 focus_mode = 2
 theme_override_font_sizes/font_size = 28
 theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
-text = "Seguir"
+text = "Continue"
 flat = true

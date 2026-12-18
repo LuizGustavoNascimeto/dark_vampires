@@ -39,7 +39,10 @@ void fragment() {
 	acc /= float(N * 2);
 	float edge = smoothstep(0.0, clamp(softness, 0.02, 1.0), acc);
 	float outline = edge * (1.0 - col.a);
-	vec3 rgb = mix(outline_color.rgb, col.rgb, col.a);
-	COLOR = vec4(rgb, max(col.a, outline * outline_color.a));
-	COLOR *= vertex_tint;
+	// Tint only the body. The outline keeps outline_color, so a charm aura
+	// stays on the rim when the body is flashing or standing in acid.
+	vec3 body_rgb = col.rgb * vertex_tint.rgb;
+	float body_a = col.a * vertex_tint.a;
+	vec3 rgb = mix(outline_color.rgb, body_rgb, col.a);
+	COLOR = vec4(rgb, max(body_a, outline * outline_color.a));
 }

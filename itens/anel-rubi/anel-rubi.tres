@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cw1wyf3w4bfnp"]
+
+[ext_resource type="Texture2D" uid="uid://svrv0k7c7x6e" path="res://itens/anel-rubi/ruby-ring.png" id="1_3137i"]
+[ext_resource type="Script" uid="uid://brf1crrnybrmj" path="res://itens/item_data.gd" id="2_25abg"]
+
+[resource]
+script = ExtResource("2_25abg")
+name = "Ruby Ring"
+type = 0
+name_code = "ruby-ring"
+description = "This golden ring, studded with rubies across its outer surface, is warm to the touch, uncomfortably so.
+
+Debts of blood must be paid in kind. When the wearer is wounded, the rubies grow feverish, restless, and will not be sated until the blow is repaid. Only then does the wound begin to knit, as though the ring had been granted its due.
+
+The vampire lords were unrivaled in the art of enchanting gemstones. Some believe they sealed fragments of their souls within resplendent jewels to cheat death, though they were never truly alive."
+numeric_buff = 0.45
+icon = ExtResource("1_3137i")
+metadata/_custom_type_script = "uid://brf1crrnybrmj"

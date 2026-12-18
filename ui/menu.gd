@@ -43,7 +43,7 @@ func _on_play() -> void:
 	loading.show()
 	loading.move_to_front()
 	await RenderingServer.frame_post_draw
-	get_tree().change_scene_to_file("res://main.tscn")
+	get_tree().change_scene_to_file("res://levels/main.tscn")
 
 func _on_quit() -> void:
 	get_tree().quit()

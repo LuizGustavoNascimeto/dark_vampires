@@ -59,21 +59,21 @@ theme_override_constants/separation = 20
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 64
-text = "Jogar"
+text = "Play"
 flat = true
 
 [node name="CreditsButton" type="Button" parent="Container/HBoxContainer/VBoxContainer" unique_id=334762394]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 64
-text = "Créditos"
+text = "Credits"
 flat = true
 
 [node name="Quit" type="Button" parent="Container/HBoxContainer/VBoxContainer" unique_id=1365086698]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 64
-text = "Sair"
+text = "Quit"
 flat = true
 
 [node name="Credits" type="VBoxContainer" parent="." unique_id=1472142595]
@@ -96,11 +96,11 @@ theme_override_constants/separation = 28
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 28
-text = "Pedro Henrique Godoi Riva, Artista Técnico: Arte gráfica, animações na engine e montagem do Level Design, efeitos sonoros e músicas do jogo.
+text = "Pedro Henrique Godoi Riva, Technical Artist: graphics, in-engine animation, level design assembly, sound effects and the game's music.
 
-Luiz Gustavo Da Silva Nascimento Ferreira, Programador: responsável por toda a implementação do jogo.
+Luiz Gustavo Da Silva Nascimento Ferreira, Programmer: responsible for the game's implementation.
 
-Todas as imagens foram feitas manualmente, somente com inspirações. Foi utilizado IA, pelo Cursor, para entender melhor o funcionamento em questão de código."
+Every image was drawn by hand, from inspiration only. Cursor's AI was used to understand how the code works."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
@@ -109,7 +109,7 @@ autowrap_mode = 3
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 48
-text = "Voltar"
+text = "Back"
 flat = true
 
 [node name="Loading" type="Label" parent="." unique_id=1365086699]
@@ -121,6 +121,6 @@ offset_top = 649.0
 offset_right = 967.0
 offset_bottom = 703.0
 theme_override_font_sizes/font_size = 48
-text = "Carregando..."
+text = "Loading..."
 horizontal_alignment = 1
 vertical_alignment = 1

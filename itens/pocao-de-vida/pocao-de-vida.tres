@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="ItemData" format=3]
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://ltp4q6kucbav"]
 
-[ext_resource type="Texture2D" path="res://ui/health_bottle.png" id="1_icon"]
-[ext_resource type="Script" path="res://itens/item_data.gd" id="2_data"]
+[ext_resource type="Texture2D" uid="uid://b4l5nnwc8takd" path="res://ui/health_bottle.png" id="1_icon"]
+[ext_resource type="Script" uid="uid://brf1crrnybrmj" path="res://itens/item_data.gd" id="2_data"]
 
 [resource]
 script = ExtResource("2_data")
 name = "Health Flask"
-type = 1
 name_code = "health-flask"
-description = "A small glass bottle of thick red liquid. Three sips are enough to close a wound. It stays with you, and death fills it again."
+description = "A small glass bottle filled with a thick red liquid. Three sips are enough to close almost any wound. It stays with you, and death fills it again."
 icon = ExtResource("1_icon")

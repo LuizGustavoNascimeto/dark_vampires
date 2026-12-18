@@ -7,6 +7,21 @@ const DAMAGE_REDUCE_RATE = 400
 
 var stamina:float = 0 : set = _set_stamina
 var is_stamina_reducing = false
+var _rest_position := Vector2.ZERO
+var _shake: Tween
+
+func _ready() -> void:
+	_rest_position = position
+
+func refuse() -> void:
+	if _shake != null:
+		_shake.kill()
+	position = _rest_position
+	_shake = create_tween()
+	_shake.tween_property(self, "position:x", _rest_position.x + 5.0, 0.035)
+	_shake.tween_property(self, "position:x", _rest_position.x - 4.0, 0.035)
+	_shake.tween_property(self, "position:x", _rest_position.x + 2.0, 0.03)
+	_shake.tween_property(self, "position:x", _rest_position.x, 0.03)
 
 func init_stamina(_stamina):
 	self.max_value = _stamina

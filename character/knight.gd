@@ -10,14 +10,14 @@ const ATTACK_DAMAGE := 24
 var STAMINA_RECOVER_RATE := 90.0 # por segundo
 const HEAL_AMOUNT := 120 # ajuste como quiser
 const FLASK_CHARGES := 3
-const INTRO_BODY := "Você abre os olhos no limiar do véu. É um sonhador, cabe a você arrancar os males que apodrecem este mundo.
+const INTRO_BODY := "You open your eyes on the threshold of the veil. You are a dreamer. It falls to you to tear out the evils rotting this world.
 
-Os filtros dos sonhos marcam o lugar onde a sua alma pode voltar. Quando os esqueletos se erguerem, golpeie-os."
-const RETURN_BODY := "Você fecha os olhos e o véu se abre de novo. Os males lembram o seu nome e voltam mais firmes."
-const FLASK_BODY := "O vidro esquenta na mão. Três goles desse vermelho fecham a carne. Agora eles são seus, beba quando a dor apertar."
-const ENDING_BODY := "O último mal se desfaz em pó. O véu fica quieto... por um instante.
+The dream filters mark the place your soul can return to. When the skeletons rise, strike them."
+const RETURN_BODY := "You close your eyes and the veil opens again. The evils remember your name and come back harder."
+const FLASK_BODY := "The glass warms in your hand. Three sips of this red close the flesh. They are yours now. Drink when the pain closes in."
+const ENDING_BODY := "The last evil falls to dust. The veil grows quiet... for a moment.
 
-Se sonhar de novo, os esqueletos vão reconhecê-lo, e vão doer mais."
+Dream again, and the skeletons will know you, and they will hurt more."
 const HIT_FRAMES := [2, 3]
 const KEY_E := preload("res://ui/teclas/tecla-e.png")
 const KEY_A := preload("res://ui/teclas/tecla-a.png")
@@ -70,6 +70,9 @@ var is_recovering_stamina := false
 
 # Direção / dash
 var last_move_direction := Vector2.RIGHT # também usada como "para onde está olhando"
+var move_speed_multiplier := 1.0
+var _acid_slow_count := 0
+const ACID_FILTER := Color(0, 1, 0, 1)
 var dash_direction := Vector2.ZERO
 var animate_dash := 0 # 0 = nenhum, 1 = rolando, 2 = recuo
 
@@ -79,6 +82,13 @@ var _dead := false
 #INVETORY
 var equipped_charm: ItemData = null
 var berserk_active := false
+var _body_material: ShaderMaterial
+var _ruby_left := 0
+var _ruby_cap := 0
+var _ruby_step := 0
+var _ruby_flash: Tween
+const BERSERK_OUTLINE := Color(0.9, 0.05, 0.04, 1.0)
+const RUBY_OUTLINE := Color(0.92, 0.05, 0.22, 1.0)
 var _using_pad := false
 var has_flask := false
 var flask_charges := 0
@@ -107,6 +117,9 @@ func _ready() -> void:
 	body_sprite.frame_changed.connect(_on_body_frame_changed)
 	
 	hitbox.monitoring = false
+	if body_sprite.material != null:
+		body_sprite.material = body_sprite.material.duplicate()
+		_body_material = body_sprite.material as ShaderMaterial
 	update_hitbox_rotation()
 	interaction_box.visible = false
 	_apply_interact_icon()
@@ -131,6 +144,8 @@ func _physics_process(delta: float) -> void:
 		apply_movement(input_direction)
 	
 	update_animation()
+	_apply_acid_tint()
+	_apply_berserk_outline()
 
 	if is_recovering_stamina:
 		recover_stamina(delta)
@@ -163,14 +178,99 @@ func apply_movement(input_direction: Vector2) -> void:
 		return
 	state = States_enum.WALK
 	last_move_direction = input_direction.normalized()
-	velocity = last_move_direction * SPEED
+	velocity = last_move_direction * SPEED * move_speed_multiplier
 	dust_particles.emitting = true
 	update_hitbox_rotation()
+
+
+func set_acid_slow(active: bool) -> void:
+	if active:
+		_acid_slow_count += 1
+	else:
+		_acid_slow_count = maxi(_acid_slow_count - 1, 0)
+	move_speed_multiplier = 0.7 if _acid_slow_count > 0 else 1.0
+	_apply_acid_tint()
+
+func _apply_acid_tint() -> void:
+	if _hurt_flash != null and _hurt_flash.is_running():
+		return
+	visual.modulate = _body_tint()
+
+func _body_tint() -> Color:
+	return ACID_FILTER if _acid_slow_count > 0 else Color.WHITE
+
+func _apply_berserk_outline() -> void:
+	if _ruby_flash != null and _ruby_flash.is_running():
+		return
+	if not berserk_active:
+		return
+	_set_outline(_rest_outline())
+
+func _rest_outline() -> Color:
+	if not berserk_active or max_health <= 0:
+		return Color.WHITE
+	var lost := clampf(1.0 - float(health) / float(max_health), 0.0, 1.0)
+	return Color.WHITE.lerp(BERSERK_OUTLINE, lerpf(0.35, 1.0, lost))
+
+func _set_outline(color: Color) -> void:
+	if _body_material == null:
+		return
+	_body_material.set_shader_parameter("outline_color", color)
+
+func _flash_ruby_outline() -> void:
+	if _ruby_flash != null:
+		_ruby_flash.kill()
+	_set_outline(RUBY_OUTLINE)
+	_ruby_flash = create_tween()
+	_ruby_flash.tween_method(_mix_ruby_outline, 0.0, 1.0, 0.12)
+
+func _mix_ruby_outline(amount: float) -> void:
+	_set_outline(RUBY_OUTLINE.lerp(_rest_outline(), amount))
+
+func _ruby_equipped() -> bool:
+	return equipped_charm != null and equipped_charm.name_code == "ruby-ring"
+
+func _arm_ruby(before: int) -> void:
+	if not _ruby_equipped():
+		_clear_ruby()
+		return
+	var lost := before - health
+	if lost <= 0:
+		return
+	_ruby_left = lost
+	_ruby_cap = before
+	_ruby_step = maxi(roundi(float(lost) * equipped_charm.numeric_buff), 1)
+
+func _clear_ruby() -> void:
+	_ruby_left = 0
+	_ruby_cap = 0
+	_ruby_step = 0
+
+func _repay_ruby() -> void:
+	if _ruby_left <= 0 or not _ruby_equipped():
+		return
+	if not health_bar.has_wound_trail():
+		_clear_ruby()
+		return
+	var room := _ruby_cap - health
+	if room <= 0:
+		_clear_ruby()
+		return
+	var gain := mini(_ruby_step, mini(_ruby_left, room))
+	if gain <= 0:
+		return
+	health = mini(health + gain, max_health)
+	_ruby_left -= gain
+	health_bar.set_health_keep_trail(health)
+	_flash_ruby_outline()
+	if _ruby_left <= 0:
+		_clear_ruby()
 
 
 # ───────────── Dash ─────────────
 func start_dash(input_direction: Vector2) -> void:
 	if stamina <= 0:
+		stamina_bar.refuse()
 		return
 	if input_direction.is_zero_approx():
 		# Parado: recua para trás
@@ -208,6 +308,7 @@ func finish_dash() -> void:
 # ───────────── Ataque  ─────────────
 func attack() -> void:
 	if stamina <= 0:
+		stamina_bar.refuse()
 		return
 	hit_targets.clear()          # novo golpe, lista zerada
 	update_hitbox_rotation()
@@ -280,17 +381,33 @@ func update_hurtbox_collision() -> void:
 
 
 # ───────────── Vida ─────────────
+var _hurt_flash: Tween
+
 func reduce_health(dmg: int, invincible := true) -> void:
 	if _dead:
 		return
 	if invincible:
 		start_invencibility()
-	health -= dmg
-	blood_particles_2d.emitting = true
-	if health <= 0:
-		die()
+	var before := health
+	health = maxi(health - dmg, 0)
+	_flash_hurt()
+	blood_particles_2d.restart()
 	health_bar.health = health
+	if health <= 0:
+		_clear_ruby()
+		die()
+		return
+	_arm_ruby(before)
 
+func _flash_hurt() -> void:
+	if _hurt_flash != null:
+		_hurt_flash.kill()
+	visual.modulate = Color(1, 0.35, 0.35)
+	_hurt_flash = create_tween()
+	_hurt_flash.tween_method(_mix_hurt_flash, 0.0, 1.0, 0.12)
+
+func _mix_hurt_flash(amount: float) -> void:
+	visual.modulate = Color(1, 0.35, 0.35).lerp(_body_tint(), amount)
 
 func die() -> void:
 	if _dead:
@@ -307,18 +424,27 @@ func die() -> void:
 
 func revive_at_checkpoint() -> void:
 	_dead = false
-	health = max_health
-	health_bar.health = health
-	stamina = max_stamina
-	stamina_bar.stamina = stamina
+	restore_vitals()
 	velocity = Vector2.ZERO
 	state = States_enum.IDLE
 	is_invencible = false
 	hide_interaction()
 	update_hurtbox_collision()
+
+func restore_vitals() -> void:
+	clear_stuck_arrows()
+	_clear_ruby()
+	health = max_health
+	health_bar.health = health
+	stamina = max_stamina
+	stamina_bar.stamina = stamina
 	if has_flask:
 		flask_charges = FLASK_CHARGES
 		flasks.set_charges(flask_charges, true)
+
+func clear_stuck_arrows() -> void:
+	for node in get_tree().get_nodes_in_group("stuck_arrow"):
+		node.queue_free()
 
 
 # ───────────── Stamina ─────────────
@@ -386,30 +512,41 @@ func _on_item_collected(item: ItemData) -> void:
 	has_flask = true
 	flask_charges = FLASK_CHARGES
 	flasks.set_charges(flask_charges, true)
-	story.open("O frasco", FLASK_BODY, "Guardar", _close_story)
+	story.open("The Flask", FLASK_BODY, "Keep", _close_story)
 
 func _show_intro() -> void:
 	if _intro_shown:
 		return
 	_intro_shown = true
 	if DreamCycle.cycle == 0:
-		story.open("O sonhador", INTRO_BODY, "Seguir", _close_story)
+		story.open("The Dreamer", INTRO_BODY, "Continue", _close_story)
 	else:
-		story.open("O sonho volta", RETURN_BODY, "Seguir", _close_story)
+		story.open("The Dream Returns", _return_body(), "Continue", _close_story)
 
 func _close_story() -> void:
 	get_tree().paused = false
+
+func _return_body() -> String:
+	var vida := roundi((DreamCycle.health_multiplier() - 1.0) * 100.0)
+	var dano := roundi((DreamCycle.damage_multiplier() - 1.0) * 100.0)
+	return RETURN_BODY + "\n\nDream %d. They bear %d%% more life, and their blows hurt %d%% more." % [DreamCycle.cycle, vida, dano]
+
+func _ending_body() -> String:
+	var next := DreamCycle.cycle + 1
+	var vida := roundi((DreamCycle.health_multiplier(next) - 1.0) * 100.0)
+	var dano := roundi((DreamCycle.damage_multiplier(next) - 1.0) * 100.0)
+	return ENDING_BODY + "\n\nIn the next dream, their life sits %d%% above the first, and their damage %d%% above." % [vida, dano]
 
 func show_ending() -> void:
 	if _ending_shown:
 		return
 	_ending_shown = true
-	story.open("O véu quieto", ENDING_BODY, "Sonhar de novo", _dream_again)
+	story.open("The Quiet Veil", _ending_body(), "Dream Again", _dream_again)
 
 func _dream_again() -> void:
 	DreamCycle.advance()
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://main.tscn")
+	get_tree().change_scene_to_file("res://levels/main.tscn")
 
 func update_hitbox_rotation() -> void:
 	if not is_zero_approx(last_move_direction.x):
@@ -467,6 +604,15 @@ func _remove_charm_effects(charm: ItemData) -> void:
 		return
 	elif charm.name_code == "berserk-plate":
 		berserk_active = false
+		if _ruby_flash != null:
+			_ruby_flash.kill()
+		_set_outline(Color.WHITE)
+		return
+	elif charm.name_code == "ruby-ring":
+		_clear_ruby()
+		if _ruby_flash != null:
+			_ruby_flash.kill()
+		_set_outline(_rest_outline())
 		return
 
 func _on_body_animation_finished() -> void:
@@ -477,6 +623,7 @@ func _on_body_animation_finished() -> void:
 		States_enum.HEAL:
 			health = mini(health + HEAL_AMOUNT, max_health)
 			health_bar.health = health
+			health_bar.pulse()
 	dust_particles.emitting = false
 	state = States_enum.IDLE
 	
@@ -490,3 +637,4 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		return
 	hit_targets.append(target)
 	target.take_damage(get_attack_damage(), global_position)
+	_repay_ruby()

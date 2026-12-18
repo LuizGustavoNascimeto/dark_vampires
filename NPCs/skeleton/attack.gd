@@ -4,10 +4,16 @@ const REACH := 20.0
 const HIT_FRAMES := [2, 3]
 
 var _hit := false
+var _committed := false
 
 func enter() -> void:
 	_hit = false
+	_committed = false
 	actor.velocity = Vector2.ZERO
+	if actor.target_is_dashing():
+		machine.change_to("Walk")
+		return
+	_committed = true
 
 	var d: Vector2 = actor.to_target()
 	var diagonal := Vector2(1 if d.x >= 0 else -1, 1 if d.y >= 0 else -1)
@@ -55,6 +61,8 @@ func _try_damage(area: Area2D) -> void:
 	player.reduce_health(actor.get_damage_amount())
 
 func exit() -> void:
+	if not _committed:
+		return
 	if actor.sprite.frame_changed.is_connected(_on_frame_changed):
 		actor.sprite.frame_changed.disconnect(_on_frame_changed)
 	if actor.sprite.animation_finished.is_connected(_on_finished):
